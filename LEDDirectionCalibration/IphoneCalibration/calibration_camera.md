@@ -1,3 +1,16 @@
+# 注意：
+
+世界坐标系遵循右手系。
+这里规定世界坐标系：
+
+原点位于镀铬球球心在跑步机上的投影点。
+
+Z轴朝上。
+
+X轴面向LED屏幕向左。
+
+Y轴从LED屏幕出发向外指，平行于LED屏幕法线。
+
 # 阶段一：内参标定
 
 ### 1. 准备工作
@@ -13,6 +26,8 @@
 - 把图片导出为原始分辨率HEIC或JPEG，转到电脑上
 
 ### 3. 运行内参标定代码
+
+calibrate_intrinsics.py
 
 ------
 
@@ -52,6 +67,12 @@ $$
 
 ------
 
+## 运行外参标定代码
+
+calibrate_extrinsics_chessboard.py
+
+------
+
 ## 验证方式
 
 运行后会弹出一个可视化窗口：**绿圈**是 OpenCV 自动检测到的角点，**红圈**是用外参重投影回去的点。两者如果基本重合（肉眼看不出偏差），说明外参是对的。这比看数字更直观。
@@ -68,7 +89,7 @@ python generate_chessboard.py
 python calibrate_intrinsics.py
 # → 输出 intrinsics.json，确认重投影误差 < 1px
 
-# 3. 求解外参
+# 3. 求解外参：固定好iphone并打开相机（在采集完LED光源图片之之前都不能移动iphone，也不能退出相机以及单击屏幕），拍摄摆放好的棋盘格，保存为extrinsic_scene.jpg
 python calibrate_extrinsics.py
 # → 输出 extrinsics.json，确认误差 < 2px
 

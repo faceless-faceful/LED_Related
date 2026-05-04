@@ -11,6 +11,20 @@ IMAGE_DIR     = Path("./calibration_images") # 每个LED一张图
 LED_COUNT     = 30
 # ──────────────────────────────────────────────────────
 
+
+def load_calibration():
+    with open("./IphoneCalibration/intrinsics.json") as f:
+        intr = json.load(f)
+    with open("./IphoneCalibration/extrinsics.json") as f:
+        extr = json.load(f)
+
+    K               = np.array(intr["K"])
+    dist            = np.array(intr["dist"])
+    R_cam_to_world  = np.array(extr["R_cam_to_world"])
+    camera_pos      = np.array(extr["camera_pos_world"])
+    return K, dist, R_cam_to_world, camera_pos
+
+
 # 相机内参（需要提前标定，或从相机规格读取）
 # 用 cv2.calibrateCamera 标定，这里先用近似值
 FOCAL_LENGTH_PX = 2000   # 像素
